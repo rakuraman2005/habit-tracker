@@ -2202,6 +2202,10 @@
       intInput.className = "intention-input";
       intInput.maxLength = 120;
       intInput.placeholder = "What matters most today?";
+      intInput.autocomplete = "off";
+      intInput.setAttribute("autocorrect", "on");
+      intInput.setAttribute("autocapitalize", "sentences");
+      intInput.setAttribute("data-form-type", "other");
       intInput.value = dailyIntentions[key] || "";
       intInput.addEventListener("input", () => {
         const val = intInput.value.trim();
@@ -2233,6 +2237,10 @@
       gratInput.className = "intention-input";
       gratInput.maxLength = 140;
       gratInput.placeholder = "One thing you're grateful for...";
+      gratInput.autocomplete = "off";
+      gratInput.setAttribute("autocorrect", "on");
+      gratInput.setAttribute("autocapitalize", "sentences");
+      gratInput.setAttribute("data-form-type", "other");
       gratInput.value = dailyGratitude[key] || "";
       gratInput.addEventListener("input", () => {
         const val = gratInput.value.trim();
@@ -2264,6 +2272,10 @@
       hapInput.className = "intention-input";
       hapInput.maxLength = 160;
       hapInput.placeholder = "What notable thing happened today?";
+      hapInput.autocomplete = "off";
+      hapInput.setAttribute("autocorrect", "on");
+      hapInput.setAttribute("autocapitalize", "sentences");
+      hapInput.setAttribute("data-form-type", "other");
       hapInput.value = dailyHappenings[key] || "";
       hapInput.addEventListener("input", () => {
         const val = hapInput.value.trim();
@@ -2415,6 +2427,8 @@
       tInput.className = "task-input";
       tInput.maxLength = 120;
       tInput.placeholder = isToday ? "Add a task for today..." : "Add a task for this day...";
+      tInput.autocomplete = "off";
+      tInput.setAttribute("data-form-type", "other");
       tInput.setAttribute("aria-label", "New daily task");
       const tAddBtn = document.createElement("button");
       tAddBtn.type = "submit";
@@ -3682,6 +3696,16 @@
       },
       applyRemoteState(remote) {
         if (!remote || typeof remote !== "object") return;
+        const active = document.activeElement;
+        const isTyping = active && (
+          active.id === "dailyIntentionInput" ||
+          active.id === "dailyGratitudeInput" ||
+          active.id === "dailyHappeningsInput" ||
+          active.classList?.contains("task-input")
+        );
+        // Never rebuild the DOM while the user is typing in a text field
+        if (isTyping) return;
+
         isApplyingRemote = true;
         try {
           if (Array.isArray(remote.habits)) {
@@ -3739,6 +3763,7 @@
       measurementId: "G-MHPB6V2FBT"
     };
 
+    const CLIENT_ID = "c_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
     let currentUser = null;
     let pushTimer = null;
     let unsubscribeSnapshot = null;
@@ -3763,6 +3788,7 @@
             dailyGratitude: state.dailyGratitude,
             dailyHappenings: state.dailyHappenings,
             dailyTasks: state.dailyTasks,
+            lastClientId: CLIENT_ID,
             updatedAt: fsModule.serverTimestamp()
           },
           { merge: true }
@@ -3776,7 +3802,7 @@
     function schedulePush() {
       if (!currentUser) return;
       if (pushTimer) clearTimeout(pushTimer);
-      pushTimer = setTimeout(pushToCloud, 450);
+      pushTimer = setTimeout(pushToCloud, 1200);
     }
 
     async function toggleAuth() {
@@ -3845,7 +3871,8 @@
           (snap) => {
             if (snap.exists()) {
               const data = snap.data();
-              if (!snap.metadata.hasPendingWrites) {
+              const isOwnEcho = data && data.lastClientId === CLIENT_ID && initialized;
+              if (!snap.metadata.hasPendingWrites && !isOwnEcho) {
                 window.HabitAppBridge?.applyRemoteState(data);
               }
               window.HabitAppBridge?.setAuthUI(user, `Synced · ${user.email || "Google"}`);
