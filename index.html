@@ -69,7 +69,7 @@
       line-height: 1.5;
       min-height: 100vh;
       transition: background-color 0.2s ease, color 0.2s ease;
-      padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(56px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     }
 
     button, input, textarea, select {
@@ -162,17 +162,28 @@
       position: absolute;
       left: 0;
       top: calc(100% + 8px);
-      width: 248px;
+      width: 256px;
       max-width: calc(100vw - 32px);
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
       border-radius: 12px;
       box-shadow: var(--shadow);
       padding: 8px;
-      z-index: 60;
+      z-index: 80;
       display: flex;
       flex-direction: column;
       gap: 4px;
+    }
+
+    [data-theme="dark"] .burger-panel {
+      background: #222222;
+      border-color: #555555;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+    }
+
+    [data-theme="dark"] .burger-btn {
+      background: #222222;
+      border-color: #4a4a4a;
     }
 
     .burger-row {
@@ -246,6 +257,38 @@
       color: var(--text-muted);
       line-height: 1.35;
       word-break: break-word;
+    }
+
+    .burger-row.danger {
+      color: #f87171;
+    }
+
+    [data-theme="light"] .burger-row.danger {
+      color: #b91c1c;
+    }
+
+    .deletion-banner {
+      background: var(--surface);
+      border: 1px solid #b91c1c;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+
+    .deletion-banner-text strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .deletion-banner-text span {
+      color: var(--text-muted);
+      font-size: 0.82rem;
     }
 
     /* View Controls */
@@ -322,11 +365,43 @@
       border-color: var(--accent);
     }
 
+    .period-picker-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
     .nav-period {
       font-size: 0.92rem;
       font-weight: 600;
       min-width: 150px;
       text-align: center;
+      padding: 7px 12px;
+      min-height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-period:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .hidden-picker {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
     }
 
     .hidden {
@@ -377,35 +452,44 @@
       transition: width 0.25s ease;
     }
 
-    /* Daily Intention Card (Day View) */
+    /* Daily Intention / Gratitude / Happenings Cards (Day View) */
     .intention-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 12px 16px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
     }
 
     .intention-label {
       font-size: 0.82rem;
       color: var(--text-muted);
-      white-space: nowrap;
     }
 
     .intention-input {
-      flex: 1;
-      min-width: 180px;
+      width: 100%;
+      min-width: 0;
       border: none;
       border-bottom: 1px solid transparent;
       background: transparent;
       color: var(--text);
-      font-size: 0.94rem;
-      padding: 4px 2px;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      padding: 6px 0;
       outline: none;
+      resize: none;
+      overflow-y: hidden;
+      overflow-x: hidden;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      height: 36px;
+      min-height: 36px;
+      max-height: 180px;
       transition: border-color 0.15s ease;
     }
 
@@ -767,7 +851,8 @@
 
     /* Daily Tasks Section (Day View) */
     .tasks-section {
-      margin-top: 22px;
+      margin-top: 6px;
+      margin-bottom: 18px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -937,8 +1022,20 @@
       border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
       font-size: 0.9rem;
+    }
+
+    .summary-kv-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .summary-val {
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+      word-break: break-word;
     }
 
     .summary-kv strong {
@@ -1391,48 +1488,45 @@
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       padding-bottom: 4px;
+      width: 100%;
     }
 
     .heatmap-grid {
       display: grid;
-      grid-template-rows: repeat(7, 13px);
+      grid-template-columns: repeat(17, minmax(0, 1fr));
+      grid-template-rows: repeat(7, auto);
       grid-auto-flow: column;
-      grid-auto-columns: 13px;
-      gap: 4px;
-      width: max-content;
+      gap: 6px;
+      width: 100%;
+      min-width: 340px;
     }
 
     .hm-cell {
-      width: 13px;
-      height: 13px;
-      border-radius: 3px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 5px;
       background: var(--bg);
       border: 1px solid var(--border);
+      display: block;
     }
-
-    .hm-cell.l1 { background: #dc2626; border-color: #b91c1c; } /* red */
-    .hm-cell.l2 { background: #ea580c; border-color: #c2410c; } /* orange */
-    .hm-cell.l3 { background: #eab308; border-color: #ca8a04; } /* yellow */
-    .hm-cell.l4 { background: #16a34a; border-color: #15803d; } /* green */
-
-    [data-theme="dark"] .hm-cell.l1 { background: #991b1b; border-color: #b91c1c; }
-    [data-theme="dark"] .hm-cell.l2 { background: #c2410c; border-color: #ea580c; }
-    [data-theme="dark"] .hm-cell.l3 { background: #a16207; border-color: #ca8a04; }
-    [data-theme="dark"] .hm-cell.l4 { background: #15803d; border-color: #16a34a; }
 
     .hm-legend {
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 5px;
-      margin-top: 10px;
-      font-size: 0.74rem;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 0.75rem;
       color: var(--text-muted);
+      flex-wrap: wrap;
     }
 
-    .hm-legend .hm-cell {
-      width: 11px;
-      height: 11px;
+    .hm-legend-gradient {
+      width: 96px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: linear-gradient(90deg, hsl(0, 68%, 48%) 0%, hsl(30, 72%, 50%) 25%, hsl(60, 70%, 50%) 50%, hsl(90, 62%, 44%) 75%, hsl(120, 56%, 40%) 100%);
       display: inline-block;
     }
 
@@ -1443,23 +1537,16 @@
     }
 
     .app-footer {
-      margin-top: 32px;
-      padding-top: 18px;
+      margin-top: 20px;
+      padding-top: 12px;
+      padding-bottom: 4px;
       border-top: 1px solid var(--border);
       text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .storage-note {
-      font-size: 0.78rem;
-      color: var(--text-muted);
     }
 
     .creator-credit {
-      font-size: 0.88rem;
-      color: var(--text);
+      font-size: 0.84rem;
+      color: var(--text-muted);
       letter-spacing: 0.01em;
     }
 
@@ -1519,6 +1606,296 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* Month Report Action Button */
+    .month-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Print-Only A4 Monthly Report */
+    #monthlyReportPrint {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-sizing: border-box;
+      }
+
+      html, body {
+        padding: 0 !important;
+        margin: 0 !important;
+        background: var(--bg) !important;
+        color: var(--text) !important;
+      }
+
+      .container,
+      .modal-backdrop,
+      .toast {
+        display: none !important;
+      }
+
+      #monthlyReportPrint {
+        display: block !important;
+        width: 100%;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Cambria, serif;
+      }
+
+      .rpt-header {
+        text-align: center;
+        padding-bottom: 7px;
+        margin-bottom: 9px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .rpt-header h1 {
+        font-size: 18pt;
+        font-weight: 700;
+        margin: 0 0 2px;
+      }
+
+      .rpt-header p {
+        font-size: 8.5pt;
+        color: var(--text-muted);
+        margin: 0;
+      }
+
+      .rpt-kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 7px;
+        margin-bottom: 9px;
+      }
+
+      .rpt-kpi {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 6px 8px;
+        text-align: center;
+      }
+
+      .rpt-kpi-label {
+        font-size: 7pt;
+        color: var(--text-muted);
+      }
+
+      .rpt-kpi-val {
+        font-size: 12.5pt;
+        font-weight: 700;
+        margin-top: 1px;
+      }
+
+      .rpt-section-title {
+        font-size: 10pt;
+        font-weight: 700;
+        margin: 8px 0 5px;
+        padding-bottom: 2px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .rpt-cal-weekdays {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 3px;
+        margin-bottom: 3px;
+      }
+
+      .rpt-cal-wd {
+        text-align: center;
+        font-size: 7pt;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .rpt-cal-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 3px;
+        margin-bottom: 9px;
+      }
+
+      .rpt-cal-cell {
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 3px 5px;
+        min-height: 27px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        font-size: 7pt;
+        line-height: 1.15;
+        background: var(--surface);
+      }
+
+      .rpt-cal-cell.blank {
+        border-color: transparent;
+        background: transparent;
+      }
+
+      .rpt-charts-row {
+        display: grid;
+        grid-template-columns: 140px 1fr;
+        gap: 8px;
+        margin-bottom: 8px;
+        break-inside: avoid;
+      }
+
+      .rpt-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 8px 10px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .rpt-card-title {
+        font-size: 8pt;
+        font-weight: 700;
+        margin-bottom: 4px;
+        color: var(--text);
+      }
+
+      .rpt-card-sub {
+        font-size: 6.8pt;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      .rpt-donut-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .rpt-donut-wrap svg {
+        width: 108px !important;
+        height: 108px !important;
+      }
+
+      .rpt-chart-wide {
+        margin-bottom: 8px;
+      }
+
+      .rpt-chart-wide svg,
+      .rpt-chart-bar svg {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 112px;
+        display: block;
+      }
+
+      .rpt-breakdown {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 14px;
+        row-gap: 3px;
+        font-size: 7.4pt;
+      }
+
+      .rpt-br-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 6px;
+        padding: 2px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .rpt-br-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .rpt-br-val {
+        white-space: nowrap;
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .rpt-page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+
+      .rpt-days-columns {
+        column-count: 2;
+        column-gap: 9px;
+      }
+
+      .rpt-day-card {
+        display: inline-block;
+        width: 100%;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 7px 9px;
+        margin: 0 0 8px;
+        font-size: 7.5pt;
+        line-height: 1.38;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .rpt-day-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-weight: 700;
+        padding-bottom: 3px;
+        margin-bottom: 4px;
+        border-bottom: 1px solid var(--border);
+        font-size: 8.2pt;
+      }
+
+      .rpt-day-field {
+        margin-top: 3px;
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+      }
+
+      .rpt-day-field strong {
+        color: var(--text-muted);
+      }
+
+      .rpt-empty-note {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 12px;
+        text-align: center;
+        font-size: 8.5pt;
+        color: var(--text-muted);
+        margin-top: 8px;
+      }
+
+      .rpt-footer {
+        margin-top: 10px;
+        text-align: center;
+        font-size: 7.5pt;
+        color: var(--text-muted);
+        padding-top: 6px;
+        border-top: 1px solid var(--border);
+        break-inside: avoid;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1558,6 +1935,12 @@
               <span id="authText">Sign in with Google</span>
             </span>
           </button>
+          <button type="button" class="burger-row danger" id="deleteAccountBtn" role="menuitem">
+            <span class="burger-label">
+              <span aria-hidden="true">⌫</span>
+              <span>Delete data &amp; account</span>
+            </span>
+          </button>
         </div>
       </div>
 
@@ -1579,7 +1962,11 @@
 
       <div class="date-nav" id="dateNav">
         <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous period">←</button>
-        <span class="nav-period" id="periodLabel"></span>
+        <div class="period-picker-wrap">
+          <button type="button" class="nav-period" id="periodLabel" aria-label="Pick a date or month" title="Click to jump to any date or month"></button>
+          <input type="date" id="jumpDateInput" class="hidden-picker" tabindex="-1" aria-hidden="true">
+          <input type="month" id="jumpMonthInput" class="hidden-picker" tabindex="-1" aria-hidden="true">
+        </div>
         <button type="button" class="nav-btn" id="nextBtn" aria-label="Next period">→</button>
         <button type="button" class="nav-btn" id="todayBtn">Today</button>
       </div>
@@ -1600,10 +1987,17 @@
       </div>
     </section>
 
+    <div class="deletion-banner hidden" id="deletionBanner" role="alert">
+      <div class="deletion-banner-text">
+        <strong>Deletion scheduled</strong>
+        <span id="deletionBannerMsg">Your data and account are scheduled for deletion.</span>
+      </div>
+      <button type="button" class="btn-secondary" id="cancelDeletionBtn">Cancel deletion</button>
+    </div>
+
     <main id="viewContainer"></main>
 
     <footer class="app-footer">
-      <p class="storage-note">Saved locally in your browser. Works offline.</p>
       <p class="creator-credit">Created With 💖 By Rakuraman</p>
     </footer>
   </div>
@@ -1665,10 +2059,18 @@
       <div class="export-list">
         <div class="export-option">
           <div class="export-info">
+            <strong>Monthly A4 PDF Report</strong>
+            <span>Calendar, dashboard &amp; all daily summaries</span>
+          </div>
+          <button type="button" class="btn-primary" id="exportPdfBtn">Save PDF</button>
+        </div>
+
+        <div class="export-option">
+          <div class="export-info">
             <strong>CSV for Google Sheets</strong>
             <span>Download and import via File → Import</span>
           </div>
-          <button type="button" class="btn-primary" id="exportCsvBtn">Download</button>
+          <button type="button" class="btn-secondary" id="exportCsvBtn">Download</button>
         </div>
 
         <div class="export-option">
@@ -1702,6 +2104,20 @@
       </div>
     </div>
   </div>
+
+  <!-- Delete Data & Account Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="deleteAccountModal" role="dialog" aria-modal="true" aria-labelledby="deleteAccountTitle">
+    <div class="modal-card">
+      <h2 class="modal-title" id="deleteAccountTitle">Delete all data &amp; account?</h2>
+      <p class="modal-desc">Your local data on this device will be cleared right away. Your cloud account and database record will be scheduled for permanent deletion after <strong>15 days</strong>. If you sign back in before then, you can cancel deletion.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="deleteAccountCancelBtn">Cancel</button>
+        <button type="button" class="btn-primary" id="deleteAccountConfirmBtn">Confirm deletion</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="monthlyReportPrint" aria-hidden="true"></div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2014,6 +2430,8 @@
     const nextBtn = document.getElementById("nextBtn");
     const todayBtn = document.getElementById("todayBtn");
     const periodLabel = document.getElementById("periodLabel");
+    const jumpDateInput = document.getElementById("jumpDateInput");
+    const jumpMonthInput = document.getElementById("jumpMonthInput");
     const summarySection = document.getElementById("summarySection");
     const summaryLabel = document.getElementById("summaryLabel");
     const summaryCount = document.getElementById("summaryCount");
@@ -2196,11 +2614,22 @@
       intLabel.setAttribute("for", "dailyIntentionInput");
       intLabel.textContent = isToday ? "Today's intention:" : "Day's intention:";
 
-      const intInput = document.createElement("input");
-      intInput.type = "text";
+      function autoResize(el) {
+        el.style.height = "36px";
+        if (!el.value) {
+          el.style.overflowY = "hidden";
+          return;
+        }
+        const needed = Math.min(180, Math.max(36, el.scrollHeight));
+        el.style.height = needed + "px";
+        el.style.overflowY = el.scrollHeight > 180 ? "auto" : "hidden";
+      }
+
+      const intInput = document.createElement("textarea");
+      intInput.rows = 1;
       intInput.id = "dailyIntentionInput";
       intInput.className = "intention-input";
-      intInput.maxLength = 120;
+      intInput.maxLength = 300;
       intInput.placeholder = "What matters most today?";
       intInput.autocomplete = "off";
       intInput.setAttribute("autocorrect", "on");
@@ -2208,6 +2637,7 @@
       intInput.setAttribute("data-form-type", "other");
       intInput.value = dailyIntentions[key] || "";
       intInput.addEventListener("input", () => {
+        autoResize(intInput);
         const val = intInput.value.trim();
         if (val) {
           dailyIntentions[key] = intInput.value;
@@ -2221,6 +2651,7 @@
       intCard.appendChild(intLabel);
       intCard.appendChild(intInput);
       viewContainer.appendChild(intCard);
+      requestAnimationFrame(() => autoResize(intInput));
 
       // Daily Gratitude card (right below Intention)
       const gratCard = document.createElement("div");
@@ -2231,11 +2662,11 @@
       gratLabel.setAttribute("for", "dailyGratitudeInput");
       gratLabel.textContent = isToday ? "Today's gratitude:" : "Day's gratitude:";
 
-      const gratInput = document.createElement("input");
-      gratInput.type = "text";
+      const gratInput = document.createElement("textarea");
+      gratInput.rows = 1;
       gratInput.id = "dailyGratitudeInput";
       gratInput.className = "intention-input";
-      gratInput.maxLength = 140;
+      gratInput.maxLength = 300;
       gratInput.placeholder = "One thing you're grateful for...";
       gratInput.autocomplete = "off";
       gratInput.setAttribute("autocorrect", "on");
@@ -2243,6 +2674,7 @@
       gratInput.setAttribute("data-form-type", "other");
       gratInput.value = dailyGratitude[key] || "";
       gratInput.addEventListener("input", () => {
+        autoResize(gratInput);
         const val = gratInput.value.trim();
         if (val) {
           dailyGratitude[key] = gratInput.value;
@@ -2256,6 +2688,7 @@
       gratCard.appendChild(gratLabel);
       gratCard.appendChild(gratInput);
       viewContainer.appendChild(gratCard);
+      requestAnimationFrame(() => autoResize(gratInput));
 
       // Daily Happenings card (right below Gratitude)
       const hapCard = document.createElement("div");
@@ -2266,11 +2699,11 @@
       hapLabel.setAttribute("for", "dailyHappeningsInput");
       hapLabel.textContent = isToday ? "Today's happenings:" : "Day's happenings:";
 
-      const hapInput = document.createElement("input");
-      hapInput.type = "text";
+      const hapInput = document.createElement("textarea");
+      hapInput.rows = 1;
       hapInput.id = "dailyHappeningsInput";
       hapInput.className = "intention-input";
-      hapInput.maxLength = 160;
+      hapInput.maxLength = 400;
       hapInput.placeholder = "What notable thing happened today?";
       hapInput.autocomplete = "off";
       hapInput.setAttribute("autocorrect", "on");
@@ -2278,6 +2711,7 @@
       hapInput.setAttribute("data-form-type", "other");
       hapInput.value = dailyHappenings[key] || "";
       hapInput.addEventListener("input", () => {
+        autoResize(hapInput);
         const val = hapInput.value.trim();
         if (val) {
           dailyHappenings[key] = hapInput.value;
@@ -2291,6 +2725,103 @@
       hapCard.appendChild(hapLabel);
       hapCard.appendChild(hapInput);
       viewContainer.appendChild(hapCard);
+      requestAnimationFrame(() => autoResize(hapInput));
+
+      // Today's Tasks section (one-off daily tasks)
+      const tasksSection = document.createElement("section");
+      tasksSection.className = "tasks-section";
+      tasksSection.setAttribute("aria-label", isToday ? "Today's tasks" : "Day's tasks");
+
+      const dayTasksList = Array.isArray(dailyTasks[key]) ? dailyTasks[key] : [];
+      const tasksDoneCount = dayTasksList.filter((t) => t.done).length;
+
+      const tHead = document.createElement("div");
+      tHead.className = "tasks-header";
+      const tTitle = document.createElement("div");
+      tTitle.className = "tasks-title";
+      tTitle.textContent = isToday ? "Today's tasks" : "Day's tasks";
+      const tCount = document.createElement("span");
+      tCount.className = "tasks-count";
+      tCount.textContent = dayTasksList.length > 0 ? `${tasksDoneCount}/${dayTasksList.length} done` : "0 tasks";
+      tHead.appendChild(tTitle);
+      tHead.appendChild(tCount);
+      tasksSection.appendChild(tHead);
+
+      const tForm = document.createElement("form");
+      tForm.className = "task-add-row";
+      tForm.autocomplete = "off";
+      const tInput = document.createElement("input");
+      tInput.type = "text";
+      tInput.className = "task-input";
+      tInput.maxLength = 120;
+      tInput.placeholder = isToday ? "Add a task for today..." : "Add a task for this day...";
+      tInput.autocomplete = "off";
+      tInput.setAttribute("data-form-type", "other");
+      tInput.setAttribute("aria-label", "New daily task");
+      const tAddBtn = document.createElement("button");
+      tAddBtn.type = "submit";
+      tAddBtn.className = "btn-primary";
+      tAddBtn.textContent = "Add";
+      tForm.appendChild(tInput);
+      tForm.appendChild(tAddBtn);
+      tForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = tInput.value.trim();
+        if (!text) return;
+        if (!Array.isArray(dailyTasks[key])) dailyTasks[key] = [];
+        dailyTasks[key].push({ id: createId(), text: text.slice(0, 120), done: false });
+        saveTasks(dailyTasks);
+        render();
+      });
+      tasksSection.appendChild(tForm);
+
+      if (dayTasksList.length === 0) {
+        const tEmpty = document.createElement("p");
+        tEmpty.className = "tasks-empty";
+        tEmpty.textContent = "No tasks added yet.";
+        tasksSection.appendChild(tEmpty);
+      } else {
+        const tUl = document.createElement("ul");
+        tUl.className = "task-list";
+        dayTasksList.forEach((task) => {
+          const tLi = document.createElement("li");
+          tLi.className = "task-item" + (task.done ? " done" : "");
+
+          const chk = document.createElement("button");
+          chk.type = "button";
+          chk.className = "task-check";
+          chk.setAttribute("aria-label", task.done ? `Mark task ${task.text} undone` : `Mark task ${task.text} done`);
+          chk.textContent = task.done ? "✓" : "";
+          chk.addEventListener("click", () => {
+            task.done = !task.done;
+            saveTasks(dailyTasks);
+            render();
+          });
+
+          const span = document.createElement("span");
+          span.className = "task-text";
+          span.textContent = task.text;
+
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "task-del";
+          del.setAttribute("aria-label", `Delete task ${task.text}`);
+          del.textContent = "×";
+          del.addEventListener("click", () => {
+            dailyTasks[key] = dailyTasks[key].filter((item) => item.id !== task.id);
+            if (dailyTasks[key].length === 0) delete dailyTasks[key];
+            saveTasks(dailyTasks);
+            render();
+          });
+
+          tLi.appendChild(chk);
+          tLi.appendChild(span);
+          tLi.appendChild(del);
+          tUl.appendChild(tLi);
+        });
+        tasksSection.appendChild(tUl);
+      }
+      viewContainer.appendChild(tasksSection);
 
       const visibleHabits = habits;
 
@@ -2399,102 +2930,6 @@
 
       viewContainer.appendChild(ul);
 
-      // Today's Tasks section (one-off daily tasks)
-      const tasksSection = document.createElement("section");
-      tasksSection.className = "tasks-section";
-      tasksSection.setAttribute("aria-label", isToday ? "Today's tasks" : "Day's tasks");
-
-      const dayTasksList = Array.isArray(dailyTasks[key]) ? dailyTasks[key] : [];
-      const tasksDoneCount = dayTasksList.filter((t) => t.done).length;
-
-      const tHead = document.createElement("div");
-      tHead.className = "tasks-header";
-      const tTitle = document.createElement("div");
-      tTitle.className = "tasks-title";
-      tTitle.textContent = isToday ? "Today's tasks" : "Day's tasks";
-      const tCount = document.createElement("span");
-      tCount.className = "tasks-count";
-      tCount.textContent = dayTasksList.length > 0 ? `${tasksDoneCount}/${dayTasksList.length} done` : "0 tasks";
-      tHead.appendChild(tTitle);
-      tHead.appendChild(tCount);
-      tasksSection.appendChild(tHead);
-
-      const tForm = document.createElement("form");
-      tForm.className = "task-add-row";
-      tForm.autocomplete = "off";
-      const tInput = document.createElement("input");
-      tInput.type = "text";
-      tInput.className = "task-input";
-      tInput.maxLength = 120;
-      tInput.placeholder = isToday ? "Add a task for today..." : "Add a task for this day...";
-      tInput.autocomplete = "off";
-      tInput.setAttribute("data-form-type", "other");
-      tInput.setAttribute("aria-label", "New daily task");
-      const tAddBtn = document.createElement("button");
-      tAddBtn.type = "submit";
-      tAddBtn.className = "btn-primary";
-      tAddBtn.textContent = "Add";
-      tForm.appendChild(tInput);
-      tForm.appendChild(tAddBtn);
-      tForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const text = tInput.value.trim();
-        if (!text) return;
-        if (!Array.isArray(dailyTasks[key])) dailyTasks[key] = [];
-        dailyTasks[key].push({ id: createId(), text: text.slice(0, 120), done: false });
-        saveTasks(dailyTasks);
-        render();
-      });
-      tasksSection.appendChild(tForm);
-
-      if (dayTasksList.length === 0) {
-        const tEmpty = document.createElement("p");
-        tEmpty.className = "tasks-empty";
-        tEmpty.textContent = "No tasks added yet.";
-        tasksSection.appendChild(tEmpty);
-      } else {
-        const tUl = document.createElement("ul");
-        tUl.className = "task-list";
-        dayTasksList.forEach((task) => {
-          const tLi = document.createElement("li");
-          tLi.className = "task-item" + (task.done ? " done" : "");
-
-          const chk = document.createElement("button");
-          chk.type = "button";
-          chk.className = "task-check";
-          chk.setAttribute("aria-label", task.done ? `Mark task ${task.text} undone` : `Mark task ${task.text} done`);
-          chk.textContent = task.done ? "✓" : "";
-          chk.addEventListener("click", () => {
-            task.done = !task.done;
-            saveTasks(dailyTasks);
-            render();
-          });
-
-          const span = document.createElement("span");
-          span.className = "task-text";
-          span.textContent = task.text;
-
-          const del = document.createElement("button");
-          del.type = "button";
-          del.className = "task-del";
-          del.setAttribute("aria-label", `Delete task ${task.text}`);
-          del.textContent = "×";
-          del.addEventListener("click", () => {
-            dailyTasks[key] = dailyTasks[key].filter((item) => item.id !== task.id);
-            if (dailyTasks[key].length === 0) delete dailyTasks[key];
-            saveTasks(dailyTasks);
-            render();
-          });
-
-          tLi.appendChild(chk);
-          tLi.appendChild(span);
-          tLi.appendChild(del);
-          tUl.appendChild(tLi);
-        });
-        tasksSection.appendChild(tUl);
-      }
-      viewContainer.appendChild(tasksSection);
-
       // Summary of the Day card (bottom of Day View)
       const summaryCard = document.createElement("section");
       summaryCard.className = "day-summary-card";
@@ -2513,9 +2948,12 @@
       const done = doneList.length;
       const left = missedList.length;
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-      const intention = (dailyIntentions[key] || "").trim();
-      const gratitude = (dailyGratitude[key] || "").trim();
-      const happenings = (dailyHappenings[key] || "").trim();
+      const rawIntention = dailyIntentions[key] || "";
+      const rawGratitude = dailyGratitude[key] || "";
+      const rawHappenings = dailyHappenings[key] || "";
+      const intention = rawIntention.trim() ? rawIntention : "";
+      const gratitude = rawGratitude.trim() ? rawGratitude : "";
+      const happenings = rawHappenings.trim() ? rawHappenings : "";
       const dayTasks = Array.isArray(dailyTasks[key]) ? dailyTasks[key] : [];
       const tasksDone = dayTasks.filter((t) => t.done);
       const tasksLeft = dayTasks.filter((t) => !t.done);
@@ -2570,26 +3008,22 @@
       const kv = document.createElement("div");
       kv.className = "summary-kv";
 
-      const intRow = document.createElement("div");
-      const intStrong = document.createElement("strong");
-      intStrong.textContent = "Intention: ";
-      intRow.appendChild(intStrong);
-      intRow.appendChild(document.createTextNode(intention || "None recorded"));
-      kv.appendChild(intRow);
+      function makeKvRow(label, value) {
+        const row = document.createElement("div");
+        row.className = "summary-kv-row";
+        const strong = document.createElement("strong");
+        strong.textContent = label + ":";
+        row.appendChild(strong);
+        const valSpan = document.createElement("span");
+        valSpan.className = "summary-val";
+        valSpan.textContent = value || "None recorded";
+        row.appendChild(valSpan);
+        return row;
+      }
 
-      const gratRow = document.createElement("div");
-      const gratStrong = document.createElement("strong");
-      gratStrong.textContent = "Gratitude: ";
-      gratRow.appendChild(gratStrong);
-      gratRow.appendChild(document.createTextNode(gratitude || "None recorded"));
-      kv.appendChild(gratRow);
-
-      const hapRow = document.createElement("div");
-      const hapStrong = document.createElement("strong");
-      hapStrong.textContent = "Happenings: ";
-      hapRow.appendChild(hapStrong);
-      hapRow.appendChild(document.createTextNode(happenings || "None recorded"));
-      kv.appendChild(hapRow);
+      kv.appendChild(makeKvRow("Intention", intention));
+      kv.appendChild(makeKvRow("Gratitude", gratitude));
+      kv.appendChild(makeKvRow("Happenings", happenings));
 
       const tasksRow = document.createElement("div");
       const tasksStrong = document.createElement("strong");
@@ -2875,7 +3309,16 @@
         <span class="legend-gradient" aria-hidden="true"></span>
         <span>All done</span>
       `;
-      viewContainer.appendChild(legend);
+      const monthBar = document.createElement("div");
+      monthBar.className = "month-footer-bar";
+      const pdfBtn = document.createElement("button");
+      pdfBtn.type = "button";
+      pdfBtn.className = "btn-secondary";
+      pdfBtn.textContent = `⤓ Monthly PDF (${new Date(year, month, 1).toLocaleDateString(undefined, { month: "short", year: "numeric" })})`;
+      pdfBtn.addEventListener("click", () => printMonthlyPdfReport(year, month));
+      monthBar.appendChild(pdfBtn);
+      monthBar.appendChild(legend);
+      viewContainer.appendChild(monthBar);
     }
 
     // SVG Chart Helpers
@@ -3208,38 +3651,38 @@
 
 
 
-      // 17-week (119-day) Consistency Heatmap Strip
+      // 17-week (119-day) Consistency Heatmap Strip — continuous red → green scale
       const hmDays = 119;
+      const hmTodayKey = getTodayKey();
       const hmDates = Array.from({ length: hmDays }, (_, i) => addDays(baseDate, -(hmDays - 1 - i)));
       const hmCells = hmDates.map((d) => {
         const key = toDateKey(d);
         const done = habits.filter((h) => Boolean(h.history && h.history[key])).length;
         const ratio = totalHabits > 0 ? done / totalHabits : 0;
-        let cls = "";
-        if (done > 0) {
-          if (ratio >= 1) cls = " l4";
-          else if (ratio >= 0.66) cls = " l3";
-          else if (ratio >= 0.33) cls = " l2";
-          else cls = " l1";
+        const pct = Math.round(ratio * 100);
+        let style = "";
+        if (totalHabits > 0 && (key < hmTodayKey || (key === hmTodayKey && done > 0))) {
+          const hue = Math.round(ratio * 120);
+          if (currentTheme === "dark") {
+            style = ` style="background-color:hsl(${hue}, 52%, 30%);border-color:hsl(${hue}, 52%, 40%);"`;
+          } else {
+            style = ` style="background-color:hsl(${hue}, 70%, 78%);border-color:hsl(${hue}, 58%, 60%);"`;
+          }
         }
-        return `<span class="hm-cell${cls}" title="${key}: ${done}/${totalHabits} done"></span>`;
+        return `<span class="hm-cell"${style} title="${key}: ${done}/${totalHabits} done (${pct}%)"></span>`;
       }).join("");
 
       const heatmapCardHtml = `
         <div class="chart-card full-width">
           <div class="chart-title">17-week consistency heatmap</div>
-          <div class="chart-subtitle">Daily momentum across the last 119 days (red → orange → yellow → green)</div>
+          <div class="chart-subtitle">Daily momentum across the last 119 days</div>
           <div class="heatmap-wrap">
             <div class="heatmap-grid" role="img" aria-label="17-week habit consistency heatmap">${hmCells}</div>
           </div>
           <div class="hm-legend" aria-hidden="true">
-            <span>0 done</span>
-            <span class="hm-cell"></span>
-            <span class="hm-cell l1"></span>
-            <span class="hm-cell l2"></span>
-            <span class="hm-cell l3"></span>
-            <span class="hm-cell l4"></span>
-            <span>All done</span>
+            <span>0%</span>
+            <span class="hm-legend-gradient"></span>
+            <span>100%</span>
           </div>
         </div>
       `;
@@ -3447,6 +3890,185 @@
       URL.revokeObjectURL(url);
     }
 
+    function printMonthlyPdfReport(year, month) {
+      const container = document.getElementById("monthlyReportPrint");
+      if (!container) return;
+      const monthName = new Date(year, month, 1).toLocaleDateString(undefined, { month: "long", year: "numeric" });
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const firstDayJs = new Date(year, month, 1).getDay();
+      const offset = firstDayJs === 0 ? 6 : firstDayJs - 1;
+      const liveToday = getTodayKey();
+      const totalHabits = habits.length;
+
+      let totalDone = 0;
+      let perfectDays = 0;
+      const monthDays = [];
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dObj = new Date(year, month, day);
+        const key = toDateKey(dObj);
+        const doneList = habits.filter((h) => Boolean(h.history && h.history[key]));
+        const missList = habits.filter((h) => !(h.history && h.history[key]));
+        const done = doneList.length;
+        const pct = totalHabits > 0 ? Math.round((done / totalHabits) * 100) : 0;
+        totalDone += done;
+        if (totalHabits > 0 && done === totalHabits) perfectDays++;
+        monthDays.push({ day, dObj, key, done, doneList, missList, pct });
+      }
+
+      const totalPossible = totalHabits * daysInMonth;
+      const overallPct = totalPossible > 0 ? Math.round((totalDone / totalPossible) * 100) : 0;
+      const remaining = Math.max(0, totalPossible - totalDone);
+
+      // Calendar cells
+      const wdHtml = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+        .map((w) => `<div class="rpt-cal-wd">${w}</div>`).join("");
+      const blankHtml = Array.from({ length: offset }, () => `<div class="rpt-cal-cell blank"></div>`).join("");
+      const calHtml = monthDays.map((m) => {
+        const ratio = totalHabits > 0 ? m.done / totalHabits : 0;
+        let style = "";
+        if (totalHabits > 0 && (m.key < liveToday || (m.key === liveToday && m.done > 0))) {
+          const hue = Math.round(ratio * 120);
+          style = currentTheme === "dark"
+            ? ` style="background-color:hsl(${hue}, 50%, 27%);border-color:hsl(${hue}, 50%, 37%);color:#f5f5f5;"`
+            : ` style="background-color:hsl(${hue}, 70%, 84%);border-color:hsl(${hue}, 55%, 66%);color:#141414;"`;
+        }
+        return `<div class="rpt-cal-cell"${style}><strong>${m.day}</strong><span>${totalHabits > 0 ? `${m.done}/${totalHabits}` : "—"}</span></div>`;
+      }).join("");
+
+      // Charts: Donut, Daily Check-ins bar chart, Monthly Completion Trend line chart
+      const donutHtml = buildDonutSvg(
+        [
+          { label: "Completed", value: totalDone, color: "var(--accent)" },
+          { label: "Remaining", value: remaining, color: "var(--cell-low)" }
+        ],
+        `${overallPct}%`,
+        "completed"
+      );
+      const chartData = monthDays.map((m) => ({
+        key: m.key,
+        shortLabel: String(m.day),
+        done: m.done,
+        pct: m.pct
+      }));
+      const barHtml = buildBarChartSvg(chartData, totalHabits);
+      const trendHtml = buildLineChartSvg(chartData);
+
+      // Per-habit monthly consistency (2-column compact grid)
+      const habitRows = habits.map((h) => {
+        let count = 0;
+        monthDays.forEach((m) => {
+          if (h.history && h.history[m.key]) count++;
+        });
+        const pct = daysInMonth > 0 ? Math.round((count / daysInMonth) * 100) : 0;
+        return `<div class="rpt-br-row"><span class="rpt-br-name">${escapeHtml(h.name)}</span><span class="rpt-br-val">${count}/${daysInMonth} (${pct}%)</span></div>`;
+      }).join("");
+
+      // Daily summaries (Page 2+): skip completely empty dates & skip blank fields
+      const recordedCards = [];
+      monthDays.forEach((m) => {
+        const intentionRaw = (dailyIntentions[m.key] || "");
+        const gratitudeRaw = (dailyGratitude[m.key] || "");
+        const happeningsRaw = (dailyHappenings[m.key] || "");
+        const hasIntention = intentionRaw.trim().length > 0;
+        const hasGratitude = gratitudeRaw.trim().length > 0;
+        const hasHappenings = happeningsRaw.trim().length > 0;
+        const dayTasks = Array.isArray(dailyTasks[m.key]) ? dailyTasks[m.key] : [];
+        const hasTasks = dayTasks.length > 0;
+        const hasDone = m.done > 0;
+
+        if (!hasDone && !hasIntention && !hasGratitude && !hasHappenings && !hasTasks) {
+          return;
+        }
+
+        const dateTitle = m.dObj.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+        const fields = [];
+        if (hasIntention) {
+          fields.push(`<div class="rpt-day-field"><strong>Intention:</strong>\n${escapeHtml(intentionRaw)}</div>`);
+        }
+        if (hasGratitude) {
+          fields.push(`<div class="rpt-day-field"><strong>Gratitude:</strong>\n${escapeHtml(gratitudeRaw)}</div>`);
+        }
+        if (hasHappenings) {
+          fields.push(`<div class="rpt-day-field"><strong>Happenings:</strong>\n${escapeHtml(happeningsRaw)}</div>`);
+        }
+        if (hasTasks) {
+          const tasksText = dayTasks.map((t) => `${t.done ? "✓" : "—"} ${t.text}`).join("\n");
+          fields.push(`<div class="rpt-day-field"><strong>Tasks (${dayTasks.filter((t) => t.done).length}/${dayTasks.length}):</strong>\n${escapeHtml(tasksText)}</div>`);
+        }
+        if (hasDone) {
+          const doneSummary = m.doneList.map((h) => h.name).join(", ");
+          fields.push(`<div class="rpt-day-field"><strong>Completed:</strong>\n${escapeHtml(doneSummary)}</div>`);
+        }
+
+        recordedCards.push(`
+          <div class="rpt-day-card">
+            <div class="rpt-day-head">
+              <span>${escapeHtml(dateTitle)}</span>
+              <span>${m.done}/${totalHabits} (${m.pct}%)</span>
+            </div>
+            ${fields.join("")}
+          </div>
+        `);
+      });
+
+      const generatedAt = new Date().toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+      const summariesSection = recordedCards.length > 0
+        ? `
+          <div class="rpt-page-break"></div>
+          <div class="rpt-header" style="margin-bottom:8px;">
+            <h1 style="font-size:14pt;">Daily Summaries — ${escapeHtml(monthName)}</h1>
+            <p>${recordedCards.length} recorded ${recordedCards.length === 1 ? "day" : "days"} · days with nothing recorded are skipped</p>
+          </div>
+          <div class="rpt-days-columns">${recordedCards.join("")}</div>
+        `
+        : `<div class="rpt-empty-note">No daily reflections, tasks, or habit check-ins recorded for ${escapeHtml(monthName)}.</div>`;
+
+      container.innerHTML = `
+        <div class="rpt-header">
+          <h1>Habit Tracker — ${escapeHtml(monthName)}</h1>
+          <p>Monthly Summary Report · Generated ${escapeHtml(generatedAt)}</p>
+        </div>
+        <div class="rpt-kpis">
+          <div class="rpt-kpi"><div class="rpt-kpi-label">Active habits</div><div class="rpt-kpi-val">${totalHabits}</div></div>
+          <div class="rpt-kpi"><div class="rpt-kpi-label">Completion rate</div><div class="rpt-kpi-val">${overallPct}%</div></div>
+          <div class="rpt-kpi"><div class="rpt-kpi-label">Check-ins</div><div class="rpt-kpi-val">${totalDone}</div></div>
+          <div class="rpt-kpi"><div class="rpt-kpi-label">Perfect days</div><div class="rpt-kpi-val">${perfectDays}</div></div>
+        </div>
+        <div class="rpt-section-title">Month Calendar</div>
+        <div class="rpt-cal-weekdays">${wdHtml}</div>
+        <div class="rpt-cal-grid">${blankHtml}${calHtml}</div>
+        <div class="rpt-section-title">Monthly Dashboard</div>
+        <div class="rpt-charts-row">
+          <div class="rpt-card rpt-donut-wrap">
+            <div class="rpt-card-title" style="text-align:center;">Overall</div>
+            ${donutHtml}
+          </div>
+          <div class="rpt-card rpt-chart-bar">
+            <div class="rpt-card-title">Daily Check-ins (${escapeHtml(monthName)})</div>
+            ${barHtml}
+          </div>
+        </div>
+        <div class="rpt-card rpt-chart-wide">
+          <div class="rpt-card-title">Monthly Completion Trend (%)</div>
+          ${trendHtml}
+        </div>
+        <div class="rpt-card">
+          <div class="rpt-card-title">Habit Consistency (${escapeHtml(monthName)})</div>
+          <div class="rpt-breakdown">${habitRows || "<span>No habits recorded.</span>"}</div>
+        </div>
+        ${summariesSection}
+        <div class="rpt-footer">Created With 💖 By Rakuraman</div>
+      `;
+
+      const prevTitle = document.title;
+      document.title = `Habit-Tracker-${year}-${String(month + 1).padStart(2, "0")}`;
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => { document.title = prevTitle; }, 500);
+      }, 100);
+    }
+
     function exportCsvForSheets() {
       if (habits.length === 0) {
         showToast("No habits to export yet");
@@ -3582,6 +4204,50 @@
       render();
     });
 
+    periodLabel.addEventListener("click", () => {
+      if (currentView === "month") {
+        const y = selectedDate.getFullYear();
+        const m = String(selectedDate.getMonth() + 1).padStart(2, "0");
+        jumpMonthInput.value = `${y}-${m}`;
+        if (typeof jumpMonthInput.showPicker === "function") {
+          try { jumpMonthInput.showPicker(); return; } catch (e) {}
+        }
+        jumpMonthInput.style.pointerEvents = "auto";
+        jumpMonthInput.focus();
+        jumpMonthInput.click();
+        jumpMonthInput.style.pointerEvents = "none";
+      } else {
+        jumpDateInput.value = toDateKey(selectedDate);
+        if (typeof jumpDateInput.showPicker === "function") {
+          try { jumpDateInput.showPicker(); return; } catch (e) {}
+        }
+        jumpDateInput.style.pointerEvents = "auto";
+        jumpDateInput.focus();
+        jumpDateInput.click();
+        jumpDateInput.style.pointerEvents = "none";
+      }
+    });
+
+    jumpDateInput.addEventListener("change", () => {
+      if (!jumpDateInput.value) return;
+      const parts = jumpDateInput.value.split("-").map(Number);
+      if (parts.length === 3 && !parts.some(isNaN)) {
+        selectedDate = new Date(parts[0], parts[1] - 1, parts[2]);
+        openMenuId = null;
+        render();
+      }
+    });
+
+    jumpMonthInput.addEventListener("change", () => {
+      if (!jumpMonthInput.value) return;
+      const parts = jumpMonthInput.value.split("-").map(Number);
+      if (parts.length === 2 && !parts.some(isNaN)) {
+        selectedDate = new Date(parts[0], parts[1] - 1, 1);
+        openMenuId = null;
+        render();
+      }
+    });
+
     burgerBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       const willOpen = burgerPanel.classList.contains("hidden");
@@ -3630,6 +4296,11 @@
     exportModal.addEventListener("click", (e) => {
       if (e.target === exportModal) closeExportModal();
     });
+    const exportPdfBtn = document.getElementById("exportPdfBtn");
+    exportPdfBtn.addEventListener("click", () => {
+      closeExportModal();
+      printMonthlyPdfReport(selectedDate.getFullYear(), selectedDate.getMonth());
+    });
     exportCsvBtn.addEventListener("click", exportCsvForSheets);
     copySheetsBtn.addEventListener("click", copyForGoogleSheets);
     exportJsonBtn.addEventListener("click", exportJsonBackup);
@@ -3661,6 +4332,7 @@
         if (!habitModal.classList.contains("hidden")) closeHabitModal();
         if (!deleteModal.classList.contains("hidden")) closeDeleteModal();
         if (!exportModal.classList.contains("hidden")) closeExportModal();
+        if (!deleteAccountModal.classList.contains("hidden")) closeDeleteAccountModal();
         closeBurgerMenu();
         if (openMenuId !== null) {
           openMenuId = null;
@@ -3673,6 +4345,33 @@
     const authText = document.getElementById("authText");
     const authIcon = document.getElementById("authIcon");
     const syncStatus = document.getElementById("syncStatus");
+    const deleteAccountBtn = document.getElementById("deleteAccountBtn");
+    const deleteAccountModal = document.getElementById("deleteAccountModal");
+    const deleteAccountCancelBtn = document.getElementById("deleteAccountCancelBtn");
+    const deleteAccountConfirmBtn = document.getElementById("deleteAccountConfirmBtn");
+    const deletionBanner = document.getElementById("deletionBanner");
+    const deletionBannerMsg = document.getElementById("deletionBannerMsg");
+    const cancelDeletionBtn = document.getElementById("cancelDeletionBtn");
+
+    function closeDeleteAccountModal() {
+      deleteAccountModal.classList.add("hidden");
+    }
+
+    function clearAllLocalData() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(INTENTIONS_KEY);
+        localStorage.removeItem(GRATITUDE_KEY);
+        localStorage.removeItem(HAPPENINGS_KEY);
+        localStorage.removeItem(TASKS_KEY);
+      } catch (e) {}
+      habits = [];
+      dailyIntentions = {};
+      dailyGratitude = {};
+      dailyHappenings = {};
+      dailyTasks = {};
+      render();
+    }
 
     authBtn.addEventListener("click", () => {
       closeBurgerMenu();
@@ -3680,6 +4379,38 @@
         window.CloudSync.toggleAuth();
       } else {
         showToast("Cloud sync unavailable offline");
+      }
+    });
+
+    deleteAccountBtn.addEventListener("click", () => {
+      closeBurgerMenu();
+      deleteAccountModal.classList.remove("hidden");
+    });
+
+    deleteAccountCancelBtn.addEventListener("click", closeDeleteAccountModal);
+    deleteAccountModal.addEventListener("click", (e) => {
+      if (e.target === deleteAccountModal) closeDeleteAccountModal();
+    });
+
+    deleteAccountConfirmBtn.addEventListener("click", async () => {
+      closeDeleteAccountModal();
+      if (window.CloudSync && typeof window.CloudSync.scheduleAccountDeletion === "function") {
+        const scheduledCloud = await window.CloudSync.scheduleAccountDeletion();
+        clearAllLocalData();
+        if (scheduledCloud) {
+          showToast("Local data cleared · Cloud deletion scheduled in 15 days");
+        } else {
+          showToast("All local data deleted");
+        }
+      } else {
+        clearAllLocalData();
+        showToast("All local data deleted");
+      }
+    });
+
+    cancelDeletionBtn.addEventListener("click", async () => {
+      if (window.CloudSync && typeof window.CloudSync.cancelAccountDeletion === "function") {
+        await window.CloudSync.cancelAccountDeletion();
       }
     });
 
@@ -3745,6 +4476,18 @@
           authText.textContent = "Sign in with Google";
         }
       },
+      setDeletionBanner(deleteAfterMs) {
+        if (!deleteAfterMs) {
+          deletionBanner.classList.add("hidden");
+          return;
+        }
+        const dateStr = new Date(deleteAfterMs).toLocaleDateString(undefined, {
+          month: "short", day: "numeric", year: "numeric"
+        });
+        deletionBannerMsg.textContent = `Scheduled for permanent deletion after ${dateStr} (15-day grace period).`;
+        deletionBanner.classList.remove("hidden");
+      },
+      clearLocalData: clearAllLocalData,
       toast: showToast
     };
 
@@ -3840,7 +4583,75 @@
       }
     }
 
-    window.CloudSync = { schedulePush, toggleAuth };
+    const FIFTEEN_DAYS_MS = 15 * 24 * 60 * 60 * 1000;
+
+    async function scheduleAccountDeletion() {
+      if (!currentUser || !db || !fsModule) return false;
+      try {
+        const now = Date.now();
+        const deleteAfter = now + FIFTEEN_DAYS_MS;
+        if (pushTimer) {
+          clearTimeout(pushTimer);
+          pushTimer = null;
+        }
+        await fsModule.setDoc(
+          getUserDocRef(currentUser.uid),
+          {
+            deletionScheduledAt: now,
+            deleteAfter,
+            lastClientId: CLIENT_ID,
+            updatedAt: fsModule.serverTimestamp()
+          },
+          { merge: true }
+        );
+        if (unsubscribeSnapshot) {
+          unsubscribeSnapshot();
+          unsubscribeSnapshot = null;
+        }
+        await authModule.signOut(auth);
+        window.HabitAppBridge?.setDeletionBanner(null);
+        return true;
+      } catch (err) {
+        window.HabitAppBridge?.toast("Could not reach cloud — local data cleared");
+        return false;
+      }
+    }
+
+    async function cancelAccountDeletion() {
+      if (!currentUser || !db || !fsModule) return;
+      try {
+        await fsModule.setDoc(
+          getUserDocRef(currentUser.uid),
+          {
+            deletionScheduledAt: fsModule.deleteField(),
+            deleteAfter: fsModule.deleteField(),
+            lastClientId: CLIENT_ID,
+            updatedAt: fsModule.serverTimestamp()
+          },
+          { merge: true }
+        );
+        window.HabitAppBridge?.setDeletionBanner(null);
+        window.HabitAppBridge?.toast("Deletion cancelled — your data is safe");
+      } catch (err) {
+        window.HabitAppBridge?.toast("Could not cancel deletion right now");
+      }
+    }
+
+    async function purgeExpiredAccount(user) {
+      try {
+        await fsModule.deleteDoc(getUserDocRef(user.uid));
+      } catch (e) {}
+      try {
+        await authModule.deleteUser(user);
+      } catch (e) {
+        try { await authModule.signOut(auth); } catch (e2) {}
+      }
+      window.HabitAppBridge?.clearLocalData();
+      window.HabitAppBridge?.setDeletionBanner(null);
+      window.HabitAppBridge?.toast("15 days passed — your data and account were deleted");
+    }
+
+    window.CloudSync = { schedulePush, toggleAuth, scheduleAccountDeletion, cancelAccountDeletion };
 
     try {
       const appMod = await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js");
@@ -3871,6 +4682,15 @@
           (snap) => {
             if (snap.exists()) {
               const data = snap.data();
+              if (data && typeof data.deleteAfter === "number") {
+                if (Date.now() >= data.deleteAfter) {
+                  purgeExpiredAccount(user);
+                  return;
+                }
+                window.HabitAppBridge?.setDeletionBanner(data.deleteAfter);
+              } else {
+                window.HabitAppBridge?.setDeletionBanner(null);
+              }
               const isOwnEcho = data && data.lastClientId === CLIENT_ID && initialized;
               if (!snap.metadata.hasPendingWrites && !isOwnEcho) {
                 window.HabitAppBridge?.applyRemoteState(data);
