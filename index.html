@@ -1622,10 +1622,142 @@
       display: none;
     }
 
+    /* Rest Day (Streak Freeze Pass) */
+    .rest-day-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .rest-day-info {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .rest-day-info strong {
+      color: var(--text);
+    }
+
+    .rest-day-btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .rest-day-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .rest-day-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .rest-day-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px dashed var(--border-strong);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .month-cell.is-rest {
+      border-style: dashed !important;
+      border-color: var(--border-strong) !important;
+      background: var(--surface-alt, var(--surface)) !important;
+      color: var(--text-muted) !important;
+    }
+
+    .hm-cell.is-rest {
+      border-style: dashed !important;
+      border-color: var(--border-strong) !important;
+      background: var(--surface) !important;
+    }
+
+    /* Sunday Weekly Reflection */
+    .reflection-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .reflection-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .reflection-label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      margin-top: 8px;
+    }
+
+    .reflection-label:first-of-type {
+      margin-top: 0;
+    }
+
+    .reflection-input {
+      width: 100%;
+      min-height: 36px;
+      max-height: 180px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.45;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      resize: none;
+      overflow-y: hidden;
+      overflow-wrap: break-word;
+    }
+
+    .reflection-input:focus {
+      outline: none;
+      border-color: var(--border-strong);
+    }
+
+    /* Disable selection / long-press callout on Week, Month, and Dashboard views */
+    #viewContainer.no-copy-view,
+    #viewContainer.no-copy-view * {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
     @media print {
       @page {
         size: A4 portrait;
-        margin: 10mm;
+        margin: 0mm !important;
       }
 
       * {
@@ -1637,6 +1769,8 @@
       html, body {
         padding: 0 !important;
         margin: 0 !important;
+        width: 100% !important;
+        min-height: 100% !important;
         background: var(--bg) !important;
         color: var(--text) !important;
       }
@@ -1649,27 +1783,46 @@
 
       #monthlyReportPrint {
         display: block !important;
+        position: relative;
         width: 100%;
-        background: var(--bg);
-        color: var(--text);
+        min-height: 297mm;
+        background: var(--bg) !important;
+        color: var(--text) !important;
         font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Cambria, serif;
+      }
+
+      .rpt-page-bg {
+        position: fixed;
+        top: -10mm;
+        left: -10mm;
+        right: -10mm;
+        bottom: -10mm;
+        background: var(--bg) !important;
+        z-index: 0;
+      }
+
+      .rpt-content {
+        position: relative;
+        z-index: 1;
+        padding: 11mm 12mm;
+        background: var(--bg) !important;
       }
 
       .rpt-header {
         text-align: center;
-        padding-bottom: 7px;
-        margin-bottom: 9px;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
         border-bottom: 1px solid var(--border);
       }
 
       .rpt-header h1 {
-        font-size: 18pt;
+        font-size: 24pt;
         font-weight: 700;
-        margin: 0 0 2px;
+        margin: 0 0 4px;
       }
 
       .rpt-header p {
-        font-size: 8.5pt;
+        font-size: 11.5pt;
         color: var(--text-muted);
         margin: 0;
       }
@@ -1677,47 +1830,47 @@
       .rpt-kpis {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 7px;
-        margin-bottom: 9px;
+        gap: 10px;
+        margin-bottom: 14px;
       }
 
       .rpt-kpi {
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 7px;
-        padding: 6px 8px;
+        border-radius: 9px;
+        padding: 10px 8px;
         text-align: center;
       }
 
       .rpt-kpi-label {
-        font-size: 7pt;
+        font-size: 10pt;
         color: var(--text-muted);
       }
 
       .rpt-kpi-val {
-        font-size: 12.5pt;
+        font-size: 19pt;
         font-weight: 700;
-        margin-top: 1px;
+        margin-top: 2px;
       }
 
       .rpt-section-title {
-        font-size: 10pt;
+        font-size: 15.5pt;
         font-weight: 700;
-        margin: 8px 0 5px;
-        padding-bottom: 2px;
+        margin: 14px 0 8px;
+        padding-bottom: 4px;
         border-bottom: 1px solid var(--border);
       }
 
       .rpt-cal-weekdays {
         display: grid;
         grid-template-columns: repeat(7, 1fr);
-        gap: 3px;
-        margin-bottom: 3px;
+        gap: 5px;
+        margin-bottom: 5px;
       }
 
       .rpt-cal-wd {
         text-align: center;
-        font-size: 7pt;
+        font-size: 10pt;
         font-weight: 700;
         color: var(--text-muted);
       }
@@ -1725,21 +1878,25 @@
       .rpt-cal-grid {
         display: grid;
         grid-template-columns: repeat(7, 1fr);
-        gap: 3px;
-        margin-bottom: 9px;
+        gap: 5px;
+        margin-bottom: 14px;
       }
 
       .rpt-cal-cell {
         border: 1px solid var(--border);
-        border-radius: 4px;
-        padding: 3px 5px;
-        min-height: 27px;
+        border-radius: 6px;
+        padding: 6px 7px;
+        min-height: 44px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        font-size: 7pt;
-        line-height: 1.15;
+        font-size: 9.5pt;
+        line-height: 1.2;
         background: var(--surface);
+      }
+
+      .rpt-cal-cell strong {
+        font-size: 11pt;
       }
 
       .rpt-cal-cell.blank {
@@ -1749,32 +1906,27 @@
 
       .rpt-charts-row {
         display: grid;
-        grid-template-columns: 140px 1fr;
-        gap: 8px;
-        margin-bottom: 8px;
+        grid-template-columns: 170px 1fr;
+        gap: 10px;
+        margin-bottom: 12px;
         break-inside: avoid;
       }
 
       .rpt-card {
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 7px;
-        padding: 8px 10px;
+        border-radius: 9px;
+        padding: 12px 14px;
+        margin-bottom: 12px;
         break-inside: avoid;
         page-break-inside: avoid;
       }
 
       .rpt-card-title {
-        font-size: 8pt;
+        font-size: 12.5pt;
         font-weight: 700;
-        margin-bottom: 4px;
+        margin-bottom: 8px;
         color: var(--text);
-      }
-
-      .rpt-card-sub {
-        font-size: 6.8pt;
-        color: var(--text-muted);
-        margin-top: 2px;
       }
 
       .rpt-donut-wrap {
@@ -1782,39 +1934,122 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
+        margin-bottom: 0;
       }
 
       .rpt-donut-wrap svg {
-        width: 108px !important;
-        height: 108px !important;
+        width: 132px !important;
+        height: 132px !important;
       }
 
-      .rpt-chart-wide {
-        margin-bottom: 8px;
+      .rpt-chart-bar {
+        margin-bottom: 0;
       }
 
       .rpt-chart-wide svg,
       .rpt-chart-bar svg {
         width: 100% !important;
         height: auto !important;
-        max-height: 112px;
+        max-height: 155px;
         display: block;
+      }
+
+      .rpt-chart-wide svg text,
+      .rpt-chart-bar svg text {
+        font-size: 14px !important;
+      }
+
+      .rpt-insights-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .rpt-insight-box {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 12px;
+      }
+
+      .rpt-insight-label {
+        font-size: 10pt;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+      }
+
+      .rpt-insight-val {
+        font-size: 14pt;
+        font-weight: 700;
+        line-height: 1.25;
+        overflow-wrap: break-word;
+      }
+
+      .rpt-insight-sub {
+        font-size: 10.5pt;
+        color: var(--text-muted);
+        margin-top: 3px;
+      }
+
+      .rpt-share-wrap {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .rpt-share-wrap svg {
+        width: 140px !important;
+        height: 140px !important;
+      }
+
+      .rpt-share-legend {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        font-size: 11.5pt;
+      }
+
+      .rpt-share-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .rpt-swatch {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        flex-shrink: 0;
+        border: 1px solid var(--border);
+      }
+
+      .rpt-share-name {
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .rpt-share-val {
+        font-variant-numeric: tabular-nums;
+        color: var(--text-muted);
       }
 
       .rpt-breakdown {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 14px;
-        row-gap: 3px;
-        font-size: 7.4pt;
+        column-gap: 16px;
+        row-gap: 6px;
+        font-size: 11.5pt;
       }
 
       .rpt-br-row {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        gap: 6px;
-        padding: 2px 0;
+        gap: 8px;
+        padding: 4px 0;
         border-bottom: 1px solid var(--border);
       }
 
@@ -1833,23 +2068,23 @@
       .rpt-page-break {
         page-break-before: always;
         break-before: page;
+        padding-top: 2mm;
       }
 
-      .rpt-days-columns {
-        column-count: 2;
-        column-gap: 9px;
+      .rpt-days-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
       }
 
       .rpt-day-card {
-        display: inline-block;
         width: 100%;
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 6px;
-        padding: 7px 9px;
-        margin: 0 0 8px;
-        font-size: 7.5pt;
-        line-height: 1.38;
+        border-radius: 9px;
+        padding: 13px 16px;
+        font-size: 14pt;
+        line-height: 1.48;
         break-inside: avoid;
         page-break-inside: avoid;
       }
@@ -1859,39 +2094,40 @@
         justify-content: space-between;
         align-items: baseline;
         font-weight: 700;
-        padding-bottom: 3px;
-        margin-bottom: 4px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
         border-bottom: 1px solid var(--border);
-        font-size: 8.2pt;
+        font-size: 15pt;
       }
 
       .rpt-day-field {
-        margin-top: 3px;
+        margin-top: 8px;
         white-space: pre-wrap;
         overflow-wrap: break-word;
       }
 
       .rpt-day-field strong {
         color: var(--text-muted);
+        font-size: 12.5pt;
       }
 
       .rpt-empty-note {
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 7px;
-        padding: 12px;
+        border-radius: 9px;
+        padding: 18px;
         text-align: center;
-        font-size: 8.5pt;
+        font-size: 13.5pt;
         color: var(--text-muted);
-        margin-top: 8px;
+        margin-top: 12px;
       }
 
       .rpt-footer {
-        margin-top: 10px;
+        margin-top: 16px;
         text-align: center;
-        font-size: 7.5pt;
+        font-size: 11pt;
         color: var(--text-muted);
-        padding-top: 6px;
+        padding-top: 10px;
         border-top: 1px solid var(--border);
         break-inside: avoid;
       }
@@ -2128,6 +2364,54 @@
     const HAPPENINGS_KEY = "minimal_habit_tracker_happenings_v1";
     const TASKS_KEY = "minimal_habit_tracker_tasks_v1";
     const THEME_KEY = "minimal_habit_tracker_theme";
+    const REST_DAYS_KEY = "minimal_habit_tracker_rest_days_v1";
+    const WEEKLY_REFLECTIONS_KEY = "minimal_habit_tracker_weekly_reflections_v1";
+    const MAX_REST_DAYS_PER_MONTH = 3;
+
+    function loadRestDays() {
+      try {
+        const raw = localStorage.getItem(REST_DAYS_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveRestDays(map) {
+      try {
+        localStorage.setItem(REST_DAYS_KEY, JSON.stringify(map));
+      } catch (e) {}
+      notifyCloudSave();
+    }
+
+    function loadWeeklyReflections() {
+      try {
+        const raw = localStorage.getItem(WEEKLY_REFLECTIONS_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveWeeklyReflections(map) {
+      try {
+        localStorage.setItem(WEEKLY_REFLECTIONS_KEY, JSON.stringify(map));
+      } catch (e) {}
+      notifyCloudSave();
+    }
+
+    function isRestDay(key) {
+      return Boolean(restDays && restDays[key]);
+    }
+
+    function getMonthRestCount(year, month) {
+      const prefix = `${year}-${String(month + 1).padStart(2, "0")}-`;
+      return Object.keys(restDays || {}).filter((k) => k.startsWith(prefix) && restDays[k]).length;
+    }
 
     function toDateKey(date) {
       const y = date.getFullYear();
@@ -2378,13 +2662,24 @@
       const hist = habit.history || {};
       const today = new Date();
       let cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-      if (!hist[toDateKey(cursor)]) {
+      const todayKey = toDateKey(cursor);
+      if (!hist[todayKey] && !isRestDay(todayKey)) {
         cursor = addDays(cursor, -1);
       }
       let streak = 0;
-      while (hist[toDateKey(cursor)]) {
-        streak++;
-        cursor = addDays(cursor, -1);
+      let guard = 0;
+      while (guard < 730) {
+        const k = toDateKey(cursor);
+        if (hist[k]) {
+          streak++;
+          cursor = addDays(cursor, -1);
+        } else if (isRestDay(k)) {
+          // Rest Day preserves streak without inflating count
+          cursor = addDays(cursor, -1);
+        } else {
+          break;
+        }
+        guard++;
       }
       return streak;
     }
@@ -2406,6 +2701,8 @@
     let dailyGratitude = loadGratitude();
     let dailyHappenings = loadHappenings();
     let dailyTasks = loadTasks();
+    let restDays = loadRestDays();
+    let weeklyReflections = loadWeeklyReflections();
     let currentTheme = loadTheme();
     let currentView = "day"; // "day" | "week" | "month" | "dashboard"
     let dashRange = 30;
@@ -2508,6 +2805,7 @@
       const savedScrollY = sameView ? window.scrollY : 0;
 
       updateChrome();
+      viewContainer.classList.toggle("no-copy-view", currentView !== "day");
       viewContainer.innerHTML = "";
 
       if (currentView === "day") {
@@ -2606,6 +2904,49 @@
       }
 
       // Daily Intention card
+      // Rest Day / Streak Freeze Pass bar (up to 3 per month)
+      const restBar = document.createElement("div");
+      restBar.className = "rest-day-bar";
+      const usedThisMonth = getMonthRestCount(selectedDate.getFullYear(), selectedDate.getMonth());
+      const remainingPasses = Math.max(0, MAX_REST_DAYS_PER_MONTH - usedThisMonth);
+      const todayIsRest = isRestDay(key);
+
+      const restInfo = document.createElement("div");
+      restInfo.className = "rest-day-info";
+      restInfo.innerHTML = todayIsRest
+        ? `<strong>Rest day active</strong> · Streak protected (${remainingPasses} left this month)`
+        : `<strong>Streak freeze</strong> · ${remainingPasses} of ${MAX_REST_DAYS_PER_MONTH} rest days left this month`;
+
+      const restBtn = document.createElement("button");
+      restBtn.type = "button";
+      restBtn.className = "rest-day-btn" + (todayIsRest ? " active" : "");
+      restBtn.textContent = todayIsRest ? "Undo rest day" : "Use rest day";
+      if (!todayIsRest && remainingPasses <= 0) {
+        restBtn.disabled = true;
+        restBtn.title = "Monthly rest day limit reached (3/month)";
+      }
+      restBtn.addEventListener("click", () => {
+        if (isRestDay(key)) {
+          delete restDays[key];
+          saveRestDays(restDays);
+          showToast("Rest day removed");
+        } else {
+          const used = getMonthRestCount(selectedDate.getFullYear(), selectedDate.getMonth());
+          if (used >= MAX_REST_DAYS_PER_MONTH) {
+            showToast("All 3 rest days used this month");
+            return;
+          }
+          restDays[key] = true;
+          saveRestDays(restDays);
+          showToast("Rest day active · Streak protected");
+        }
+        render();
+      });
+
+      restBar.appendChild(restInfo);
+      restBar.appendChild(restBtn);
+      viewContainer.appendChild(restBar);
+
       const intCard = document.createElement("div");
       intCard.className = "intention-card";
 
@@ -2930,6 +3271,75 @@
 
       viewContainer.appendChild(ul);
 
+      // Sunday Weekly Reflection card (Sundays only)
+      if (selectedDate.getDay() === 0) {
+        const refData = (weeklyReflections[key] && typeof weeklyReflections[key] === "object")
+          ? weeklyReflections[key]
+          : { worked: "", focus: "" };
+
+        const refCard = document.createElement("section");
+        refCard.className = "reflection-card";
+        refCard.setAttribute("aria-label", "Sunday weekly reflection");
+
+        const refTitle = document.createElement("div");
+        refTitle.className = "reflection-title";
+        refTitle.textContent = "Sunday weekly reflection";
+        refCard.appendChild(refTitle);
+
+        const lbl1 = document.createElement("label");
+        lbl1.className = "reflection-label";
+        lbl1.setAttribute("for", "sundayWorkedInput");
+        lbl1.textContent = "What worked well this week?";
+        const ta1 = document.createElement("textarea");
+        ta1.id = "sundayWorkedInput";
+        ta1.className = "reflection-input";
+        ta1.rows = 1;
+        ta1.autocomplete = "off";
+        ta1.placeholder = "Wins, routines, or moments that clicked...";
+        ta1.value = refData.worked || "";
+
+        const lbl2 = document.createElement("label");
+        lbl2.className = "reflection-label";
+        lbl2.setAttribute("for", "sundayFocusInput");
+        lbl2.textContent = "One focus for next week:";
+        const ta2 = document.createElement("textarea");
+        ta2.id = "sundayFocusInput";
+        ta2.className = "reflection-input";
+        ta2.rows = 1;
+        ta2.autocomplete = "off";
+        ta2.placeholder = "A single clear priority for the week ahead...";
+        ta2.value = refData.focus || "";
+
+        const autoSizeRef = (el) => {
+          el.style.height = "auto";
+          el.style.height = Math.min(180, Math.max(36, el.scrollHeight)) + "px";
+          el.style.overflowY = el.scrollHeight > 180 ? "auto" : "hidden";
+        };
+
+        const updateRef = () => {
+          const w = ta1.value;
+          const f = ta2.value;
+          if (w.trim() || f.trim()) {
+            weeklyReflections[key] = { worked: w, focus: f };
+          } else {
+            delete weeklyReflections[key];
+          }
+          saveWeeklyReflections(weeklyReflections);
+          updateDaySummaryCard(key, isToday);
+        };
+
+        ta1.addEventListener("input", () => { autoSizeRef(ta1); updateRef(); });
+        ta2.addEventListener("input", () => { autoSizeRef(ta2); updateRef(); });
+
+        refCard.appendChild(lbl1);
+        refCard.appendChild(ta1);
+        refCard.appendChild(lbl2);
+        refCard.appendChild(ta2);
+        viewContainer.appendChild(refCard);
+
+        requestAnimationFrame(() => { autoSizeRef(ta1); autoSizeRef(ta2); });
+      }
+
       // Summary of the Day card (bottom of Day View)
       const summaryCard = document.createElement("section");
       summaryCard.className = "day-summary-card";
@@ -2957,6 +3367,10 @@
       const dayTasks = Array.isArray(dailyTasks[key]) ? dailyTasks[key] : [];
       const tasksDone = dayTasks.filter((t) => t.done);
       const tasksLeft = dayTasks.filter((t) => !t.done);
+      const dayIsRest = isRestDay(key);
+      const refEntry = (weeklyReflections[key] && typeof weeklyReflections[key] === "object") ? weeklyReflections[key] : null;
+      const refWorked = refEntry && (refEntry.worked || "").trim() ? refEntry.worked : "";
+      const refFocus = refEntry && (refEntry.focus || "").trim() ? refEntry.focus : "";
 
       const dayWord = isToday ? "today" : "on this day";
       let message = "";
@@ -2991,6 +3405,12 @@
       title.className = "day-summary-title";
       title.textContent = isLocked ? "🔒 Summary of the day (Locked)" : (isToday ? "Summary of the day" : "Day summary");
       card.appendChild(title);
+      if (dayIsRest) {
+        const restBadge = document.createElement("div");
+        restBadge.className = "rest-day-pill";
+        restBadge.textContent = "Rest day · Streak protected";
+        card.appendChild(restBadge);
+      }
 
       if (isLocked) {
         const lockNote = document.createElement("p");
@@ -3276,8 +3696,11 @@
         cell.type = "button";
         cell.className = "month-cell" + (key === liveTodayKey ? " is-today" : "");
 
-        // Past days always show red-to-green; today shows red-to-green once at least 1 habit is ticked
-        if (total > 0 && (key < liveTodayKey || (key === liveTodayKey && done > 0))) {
+        // Rest Day overrides red shading with calm neutral style
+        if (isRestDay(key)) {
+          cell.classList.add("is-rest");
+          cell.title = `${key}: Rest day (streak protected)`;
+        } else if (total > 0 && (key < liveTodayKey || (key === liveTodayKey && done > 0))) {
           const hue = Math.round(ratio * 120);
           if (currentTheme === "dark") {
             cell.style.backgroundColor = `hsl(${hue}, 50%, 27%)`;
@@ -3661,7 +4084,8 @@
         const ratio = totalHabits > 0 ? done / totalHabits : 0;
         const pct = Math.round(ratio * 100);
         let style = "";
-        if (totalHabits > 0 && (key < hmTodayKey || (key === hmTodayKey && done > 0))) {
+        const restFlag = isRestDay(key);
+        if (!restFlag && totalHabits > 0 && (key < hmTodayKey || (key === hmTodayKey && done > 0))) {
           const hue = Math.round(ratio * 120);
           if (currentTheme === "dark") {
             style = ` style="background-color:hsl(${hue}, 52%, 30%);border-color:hsl(${hue}, 52%, 40%);"`;
@@ -3669,7 +4093,8 @@
             style = ` style="background-color:hsl(${hue}, 70%, 78%);border-color:hsl(${hue}, 58%, 60%);"`;
           }
         }
-        return `<span class="hm-cell"${style} title="${key}: ${done}/${totalHabits} done (${pct}%)"></span>`;
+        const hmTitle = restFlag ? `${key}: Rest day (streak protected)` : `${key}: ${done}/${totalHabits} done (${pct}%)`;
+        return `<span class="hm-cell${restFlag ? " is-rest" : ""}"${style} title="${hmTitle}"></span>`;
       }).join("");
 
       const heatmapCardHtml = `
@@ -3927,16 +4352,19 @@
       const calHtml = monthDays.map((m) => {
         const ratio = totalHabits > 0 ? m.done / totalHabits : 0;
         let style = "";
-        if (totalHabits > 0 && (m.key < liveToday || (m.key === liveToday && m.done > 0))) {
+        const pdfRest = isRestDay(m.key);
+        if (pdfRest) {
+          style = ` style="border-style:dashed;color:var(--text-muted);"`;
+        } else if (totalHabits > 0 && (m.key < liveToday || (m.key === liveToday && m.done > 0))) {
           const hue = Math.round(ratio * 120);
           style = currentTheme === "dark"
             ? ` style="background-color:hsl(${hue}, 50%, 27%);border-color:hsl(${hue}, 50%, 37%);color:#f5f5f5;"`
             : ` style="background-color:hsl(${hue}, 70%, 84%);border-color:hsl(${hue}, 55%, 66%);color:#141414;"`;
         }
-        return `<div class="rpt-cal-cell"${style}><strong>${m.day}</strong><span>${totalHabits > 0 ? `${m.done}/${totalHabits}` : "—"}</span></div>`;
+        return `<div class="rpt-cal-cell"${style}><strong>${m.day}</strong><span>${pdfRest ? "Rest" : (totalHabits > 0 ? `${m.done}/${totalHabits}` : "—")}</span></div>`;
       }).join("");
 
-      // Charts: Donut, Daily Check-ins bar chart, Monthly Completion Trend line chart
+      // Page 1 Charts: Donut, Daily Check-ins bar chart, Monthly Completion Trend line chart
       const donutHtml = buildDonutSvg(
         [
           { label: "Completed", value: totalDone, color: "var(--accent)" },
@@ -3954,17 +4382,83 @@
       const barHtml = buildBarChartSvg(chartData, totalHabits);
       const trendHtml = buildLineChartSvg(chartData);
 
-      // Per-habit monthly consistency (2-column compact grid)
-      const habitRows = habits.map((h) => {
+      // Per-habit monthly counts
+      const habitStats = habits.map((h) => {
         let count = 0;
         monthDays.forEach((m) => {
           if (h.history && h.history[m.key]) count++;
         });
         const pct = daysInMonth > 0 ? Math.round((count / daysInMonth) * 100) : 0;
-        return `<div class="rpt-br-row"><span class="rpt-br-name">${escapeHtml(h.name)}</span><span class="rpt-br-val">${count}/${daysInMonth} (${pct}%)</span></div>`;
-      }).join("");
+        return { name: h.name, count, pct };
+      });
+      const sortedHabits = [...habitStats].sort((a, b) => b.count - a.count);
+      const topHabit = sortedHabits[0];
 
-      // Daily summaries (Page 2+): skip completely empty dates & skip blank fields
+      // Day of the week breakdown (Mon..Sun)
+      const dowLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      const dowBuckets = dowLabels.map((label) => ({ label, done: 0, possible: 0, pct: 0 }));
+      monthDays.forEach((m) => {
+        const jsDay = m.dObj.getDay();
+        const idx = jsDay === 0 ? 6 : jsDay - 1;
+        dowBuckets[idx].done += m.done;
+        dowBuckets[idx].possible += totalHabits;
+      });
+      dowBuckets.forEach((b) => {
+        b.pct = b.possible > 0 ? Math.round((b.done / b.possible) * 100) : 0;
+      });
+      const bestDow = [...dowBuckets].sort((a, b) => b.pct - a.pct)[0];
+      const dowSvg = (() => {
+        const w = 740, h = 190, padL = 42, padR = 16, padT = 22, padB = 30;
+        const cw = w - padL - padR, ch = h - padT - padB;
+        const step = cw / 7;
+        const bw = step * 0.56;
+        let grid = "";
+        [0, 50, 100].forEach((val) => {
+          const y = padT + ch - (val / 100) * ch;
+          grid += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-width="1" />`;
+          grid += `<text x="${padL - 8}" y="${y + 5}" text-anchor="end" fill="var(--text-muted)" font-size="13">${val}%</text>`;
+        });
+        let bars = "";
+        dowBuckets.forEach((item, i) => {
+          const bh = (item.pct / 100) * ch;
+          const x = padL + i * step + (step - bw) / 2;
+          const y = padT + ch - bh;
+          bars += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0, bh).toFixed(1)}" rx="4" fill="var(--accent)" />`;
+          bars += `<text x="${(x + bw / 2).toFixed(1)}" y="${Math.max(14, y - 6).toFixed(1)}" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">${item.pct}%</text>`;
+          bars += `<text x="${(x + bw / 2).toFixed(1)}" y="${h - 8}" text-anchor="middle" fill="var(--text-muted)" font-size="13">${item.label}</text>`;
+        });
+        return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Day of the week consistency chart">${grid}${bars}</svg>`;
+      })();
+
+      // Share by habit donut
+      const topShare = sortedHabits.filter((h) => h.count > 0).slice(0, 6);
+      const othersCount = sortedHabits.filter((h) => h.count > 0).slice(6).reduce((s, h) => s + h.count, 0);
+      const shareEntries = [...topShare];
+      if (othersCount > 0) shareEntries.push({ name: "Other", count: othersCount });
+      const grays = getGrayPalette(Math.max(1, shareEntries.length));
+      const shareSegments = shareEntries.map((entry, idx) => ({
+        label: entry.name,
+        value: entry.count,
+        color: grays[idx]
+      }));
+      const shareDonutSvg = buildDonutSvg(shareSegments, String(totalDone), "check-ins");
+      const shareLegendHtml = totalDone === 0
+        ? `<div style="color:var(--text-muted);font-size:11pt;">No check-ins recorded this month.</div>`
+        : shareSegments.map((seg) => {
+            const pct = totalDone > 0 ? Math.round((seg.value / totalDone) * 100) : 0;
+            return `<div class="rpt-share-item">
+              <span class="rpt-swatch" style="background:${seg.color};"></span>
+              <span class="rpt-share-name">${escapeHtml(seg.label)}</span>
+              <span class="rpt-share-val">${pct}% (${seg.value})</span>
+            </div>`;
+          }).join("");
+
+      // Per-habit monthly consistency rows
+      const habitRows = habitStats.map((h) =>
+        `<div class="rpt-br-row"><span class="rpt-br-name">${escapeHtml(h.name)}</span><span class="rpt-br-val">${h.count}/${daysInMonth} (${h.pct}%)</span></div>`
+      ).join("");
+
+      // Daily summaries (Page 3+): skip completely empty dates & blank fields
       const recordedCards = [];
       monthDays.forEach((m) => {
         const intentionRaw = (dailyIntentions[m.key] || "");
@@ -3976,8 +4470,12 @@
         const dayTasks = Array.isArray(dailyTasks[m.key]) ? dailyTasks[m.key] : [];
         const hasTasks = dayTasks.length > 0;
         const hasDone = m.done > 0;
+        const pdfDayIsRest = isRestDay(m.key);
+        const pdfRef = (weeklyReflections[m.key] && typeof weeklyReflections[m.key] === "object") ? weeklyReflections[m.key] : null;
+        const pdfRefWorked = pdfRef && (pdfRef.worked || "").trim() ? pdfRef.worked : "";
+        const pdfRefFocus = pdfRef && (pdfRef.focus || "").trim() ? pdfRef.focus : "";
 
-        if (!hasDone && !hasIntention && !hasGratitude && !hasHappenings && !hasTasks) {
+        if (!hasDone && !hasIntention && !hasGratitude && !hasHappenings && !hasTasks && !pdfDayIsRest && !pdfRefWorked && !pdfRefFocus) {
           return;
         }
 
@@ -4000,12 +4498,18 @@
           const doneSummary = m.doneList.map((h) => h.name).join(", ");
           fields.push(`<div class="rpt-day-field"><strong>Completed:</strong>\n${escapeHtml(doneSummary)}</div>`);
         }
+        if (pdfRefWorked) {
+          fields.push(`<div class="rpt-day-field"><strong>Sunday Reflection — What worked well:</strong>\n${escapeHtml(pdfRefWorked)}</div>`);
+        }
+        if (pdfRefFocus) {
+          fields.push(`<div class="rpt-day-field"><strong>Next week's focus:</strong>\n${escapeHtml(pdfRefFocus)}</div>`);
+        }
 
         recordedCards.push(`
           <div class="rpt-day-card">
             <div class="rpt-day-head">
               <span>${escapeHtml(dateTitle)}</span>
-              <span>${m.done}/${totalHabits} (${m.pct}%)</span>
+              <span>${pdfDayIsRest ? "Rest day · " : ""}${m.done}/${totalHabits} (${m.pct}%)</span>
             </div>
             ${fields.join("")}
           </div>
@@ -4016,49 +4520,88 @@
       const summariesSection = recordedCards.length > 0
         ? `
           <div class="rpt-page-break"></div>
-          <div class="rpt-header" style="margin-bottom:8px;">
-            <h1 style="font-size:14pt;">Daily Summaries — ${escapeHtml(monthName)}</h1>
-            <p>${recordedCards.length} recorded ${recordedCards.length === 1 ? "day" : "days"} · days with nothing recorded are skipped</p>
+          <div class="rpt-header" style="margin-bottom:12px;">
+            <h1 style="font-size:19pt;">Daily Summaries — ${escapeHtml(monthName)}</h1>
+            <p>${recordedCards.length} recorded ${recordedCards.length === 1 ? "day" : "days"} · empty days skipped</p>
           </div>
-          <div class="rpt-days-columns">${recordedCards.join("")}</div>
+          <div class="rpt-days-list">${recordedCards.join("")}</div>
         `
         : `<div class="rpt-empty-note">No daily reflections, tasks, or habit check-ins recorded for ${escapeHtml(monthName)}.</div>`;
 
       container.innerHTML = `
-        <div class="rpt-header">
-          <h1>Habit Tracker — ${escapeHtml(monthName)}</h1>
-          <p>Monthly Summary Report · Generated ${escapeHtml(generatedAt)}</p>
-        </div>
-        <div class="rpt-kpis">
-          <div class="rpt-kpi"><div class="rpt-kpi-label">Active habits</div><div class="rpt-kpi-val">${totalHabits}</div></div>
-          <div class="rpt-kpi"><div class="rpt-kpi-label">Completion rate</div><div class="rpt-kpi-val">${overallPct}%</div></div>
-          <div class="rpt-kpi"><div class="rpt-kpi-label">Check-ins</div><div class="rpt-kpi-val">${totalDone}</div></div>
-          <div class="rpt-kpi"><div class="rpt-kpi-label">Perfect days</div><div class="rpt-kpi-val">${perfectDays}</div></div>
-        </div>
-        <div class="rpt-section-title">Month Calendar</div>
-        <div class="rpt-cal-weekdays">${wdHtml}</div>
-        <div class="rpt-cal-grid">${blankHtml}${calHtml}</div>
-        <div class="rpt-section-title">Monthly Dashboard</div>
-        <div class="rpt-charts-row">
-          <div class="rpt-card rpt-donut-wrap">
-            <div class="rpt-card-title" style="text-align:center;">Overall</div>
-            ${donutHtml}
+        <div class="rpt-page-bg"></div>
+        <div class="rpt-content">
+          <div class="rpt-header">
+            <h1>Habit Tracker — ${escapeHtml(monthName)}</h1>
+            <p>Monthly Summary Report · Generated ${escapeHtml(generatedAt)}</p>
           </div>
-          <div class="rpt-card rpt-chart-bar">
-            <div class="rpt-card-title">Daily Check-ins (${escapeHtml(monthName)})</div>
-            ${barHtml}
+          <div class="rpt-kpis">
+            <div class="rpt-kpi"><div class="rpt-kpi-label">Active habits</div><div class="rpt-kpi-val">${totalHabits}</div></div>
+            <div class="rpt-kpi"><div class="rpt-kpi-label">Completion rate</div><div class="rpt-kpi-val">${overallPct}%</div></div>
+            <div class="rpt-kpi"><div class="rpt-kpi-label">Check-ins</div><div class="rpt-kpi-val">${totalDone}</div></div>
+            <div class="rpt-kpi"><div class="rpt-kpi-label">Perfect days</div><div class="rpt-kpi-val">${perfectDays}</div></div>
           </div>
+          <div class="rpt-section-title">Month Calendar</div>
+          <div class="rpt-cal-weekdays">${wdHtml}</div>
+          <div class="rpt-cal-grid">${blankHtml}${calHtml}</div>
+          <div class="rpt-section-title">Monthly Dashboard</div>
+          <div class="rpt-charts-row">
+            <div class="rpt-card rpt-donut-wrap">
+              <div class="rpt-card-title" style="text-align:center;">Overall</div>
+              ${donutHtml}
+            </div>
+            <div class="rpt-card rpt-chart-bar">
+              <div class="rpt-card-title">Daily Check-ins (${escapeHtml(monthName)})</div>
+              ${barHtml}
+            </div>
+          </div>
+          <div class="rpt-card rpt-chart-wide">
+            <div class="rpt-card-title">Monthly Completion Trend (%)</div>
+            ${trendHtml}
+          </div>
+
+          <div class="rpt-page-break"></div>
+          <div class="rpt-header" style="margin-bottom:12px;">
+            <h1 style="font-size:19pt;">Insights & Breakdown — ${escapeHtml(monthName)}</h1>
+          </div>
+          <div class="rpt-card">
+            <div class="rpt-card-title">Period Insights</div>
+            <div class="rpt-insights-grid">
+              <div class="rpt-insight-box">
+                <div class="rpt-insight-label">Most consistent</div>
+                <div class="rpt-insight-val">${topHabit ? escapeHtml(topHabit.name) : "—"}</div>
+                <div class="rpt-insight-sub">${topHabit ? `${topHabit.pct}% (${topHabit.count}/${daysInMonth} days)` : ""}</div>
+              </div>
+              <div class="rpt-insight-box">
+                <div class="rpt-insight-label">Strongest weekday</div>
+                <div class="rpt-insight-val">${bestDow && bestDow.possible > 0 ? bestDow.label : "—"}</div>
+                <div class="rpt-insight-sub">${bestDow && bestDow.possible > 0 ? `${bestDow.pct}% average` : ""}</div>
+              </div>
+              <div class="rpt-insight-box">
+                <div class="rpt-insight-label">Perfect days</div>
+                <div class="rpt-insight-val">${perfectDays}</div>
+                <div class="rpt-insight-sub">All ${totalHabits} habit${totalHabits === 1 ? "" : "s"} done</div>
+              </div>
+            </div>
+          </div>
+          <div class="rpt-card rpt-chart-wide">
+            <div class="rpt-card-title">Day of the Week</div>
+            ${dowSvg}
+          </div>
+          <div class="rpt-card">
+            <div class="rpt-card-title">Share by Habit</div>
+            <div class="rpt-share-wrap">
+              ${shareDonutSvg}
+              <div class="rpt-share-legend">${shareLegendHtml}</div>
+            </div>
+          </div>
+          <div class="rpt-card">
+            <div class="rpt-card-title">Habit Consistency (${escapeHtml(monthName)})</div>
+            <div class="rpt-breakdown">${habitRows || "<span>No habits recorded.</span>"}</div>
+          </div>
+          ${summariesSection}
+          <div class="rpt-footer">Created With 💖 By Rakuraman</div>
         </div>
-        <div class="rpt-card rpt-chart-wide">
-          <div class="rpt-card-title">Monthly Completion Trend (%)</div>
-          ${trendHtml}
-        </div>
-        <div class="rpt-card">
-          <div class="rpt-card-title">Habit Consistency (${escapeHtml(monthName)})</div>
-          <div class="rpt-breakdown">${habitRows || "<span>No habits recorded.</span>"}</div>
-        </div>
-        ${summariesSection}
-        <div class="rpt-footer">Created With 💖 By Rakuraman</div>
       `;
 
       const prevTitle = document.title;
@@ -4364,12 +4907,16 @@
         localStorage.removeItem(GRATITUDE_KEY);
         localStorage.removeItem(HAPPENINGS_KEY);
         localStorage.removeItem(TASKS_KEY);
+        localStorage.removeItem(REST_DAYS_KEY);
+        localStorage.removeItem(WEEKLY_REFLECTIONS_KEY);
       } catch (e) {}
       habits = [];
       dailyIntentions = {};
       dailyGratitude = {};
       dailyHappenings = {};
       dailyTasks = {};
+      restDays = {};
+      weeklyReflections = {};
       render();
     }
 
@@ -4422,6 +4969,8 @@
           dailyGratitude,
           dailyHappenings,
           dailyTasks,
+          restDays,
+          weeklyReflections,
           updatedAt: Date.now()
         };
       },
@@ -4432,7 +4981,8 @@
           active.id === "dailyIntentionInput" ||
           active.id === "dailyGratitudeInput" ||
           active.id === "dailyHappeningsInput" ||
-          active.classList?.contains("task-input")
+          active.classList?.contains("task-input") ||
+          active.classList?.contains("reflection-input")
         );
         // Never rebuild the DOM while the user is typing in a text field
         if (isTyping) return;
@@ -4458,6 +5008,14 @@
           if (remote.dailyTasks && typeof remote.dailyTasks === "object" && !Array.isArray(remote.dailyTasks)) {
             dailyTasks = sanitizeTasksMap(remote.dailyTasks);
             try { localStorage.setItem(TASKS_KEY, JSON.stringify(dailyTasks)); } catch (e) {}
+          }
+          if (remote.restDays && typeof remote.restDays === "object" && !Array.isArray(remote.restDays)) {
+            restDays = remote.restDays;
+            try { localStorage.setItem(REST_DAYS_KEY, JSON.stringify(restDays)); } catch (e) {}
+          }
+          if (remote.weeklyReflections && typeof remote.weeklyReflections === "object" && !Array.isArray(remote.weeklyReflections)) {
+            weeklyReflections = remote.weeklyReflections;
+            try { localStorage.setItem(WEEKLY_REFLECTIONS_KEY, JSON.stringify(weeklyReflections)); } catch (e) {}
           }
           render();
         } finally {
@@ -4492,6 +5050,32 @@
     };
 
     render();
+  
+    // Disable text selection, right-click, and copy/cut/paste on Week, Month, and Dashboard views
+    function isProtectedView() {
+      return currentView === "week" || currentView === "month" || currentView === "dashboard";
+    }
+
+    function isEditableTarget(el) {
+      if (!el || el.nodeType !== 1) return false;
+      const tag = el.tagName;
+      return tag === "INPUT" || tag === "TEXTAREA" || el.isContentEditable;
+    }
+
+    ["contextmenu", "copy", "cut", "paste", "selectstart", "dragstart"].forEach((evt) => {
+      viewContainer.addEventListener(evt, (e) => {
+        if (isProtectedView() && !isEditableTarget(e.target)) {
+          e.preventDefault();
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!isProtectedView() || isEditableTarget(e.target)) return;
+      if ((e.ctrlKey || e.metaKey) && ["c", "x", "v", "a"].includes((e.key || "").toLowerCase())) {
+        e.preventDefault();
+      }
+    });
   </script>
 
   <!-- Firebase Google Sign-In & Real-Time Firestore Sync (with offline fallback) -->
@@ -4531,6 +5115,8 @@
             dailyGratitude: state.dailyGratitude,
             dailyHappenings: state.dailyHappenings,
             dailyTasks: state.dailyTasks,
+            restDays: state.restDays || {},
+            weeklyReflections: state.weeklyReflections || {},
             lastClientId: CLIENT_ID,
             updatedAt: fsModule.serverTimestamp()
           },
